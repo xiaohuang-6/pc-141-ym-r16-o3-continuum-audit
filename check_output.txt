@@ -1,0 +1,19 @@
+=== PC-141 / YM-R16 Independent Verification (256-bit Arb + Exact Fraction) ===
+PASS suite1: {'o3_k4': '-2/15', 'o4_k4': '-1/16', 'o3_z2_at_1': '0.432332358382', 'o4_z3_at_1': '0.415820830699'}
+PASS suite2: {'dirichlet_R256_times_log': '6.20932813', 'two_pi': '6.28318531', 'mean_alpha': '0.5707963268'}
+PASS suite3: {'two_cos_theta': '6/5', 'support_bound': '343/1250', 'K_diff_ratio_34_to_23': '0.077903', 'K1_minus_D_p4_ratio': '15.968590'}
+PASS suite4: {'O3_T2_A_exact': '1/8', 'O3_T2_Z2_exact': '3/128', 'O3_T2_bessel_ext': ('0.1249999997', '0.02343757', '3.11e-10', '7.12e-08'), 'O4_T2_A_exact': '-3/64', 'O4_T2_Z2_exact': '-27/1024', 'O4_T2_bessel_ext': ('-0.0468749991', '-0.02636738', '8.51e-10', '1.95e-07'), 'G8_0': '0.3792946866'}
+PASS suite5: {'O3_1D_b1_k4': '-0.0000691328', 'O3_1D_b5_k4': '-0.0588044929', 'O4_1D_b1_k4': '-0.0000042554', 'O4_1D_b5_k4': '-0.0163012202'}
+PASS suite6: {'slot_and_reset_exact': 'PASS', 'os75_growth': 's=4, D=2'}
+PASS suite7: {'commit': '25d68c071b4859f800ddbe07a3d51f37830104d2', 'e1_misnumbered_unused': 13, 'e1_stale_unused': 1, 'e1_omitted_label': 1, 'used_rref_unique': 128, 'used_rref_total': 168, 'used_rref_errors': 0}
+ALL 7/7 SUITES PASSED.
+=== Tamper tests (8) ===
+PASS (rejected T1_swap_z2_with_z3): z2 formula vs Bessel at b=1/2: |err| upper bound 6.437e-03 > 1.000e-65
+PASS (rejected T2_swap_k4_o3_with_o4): O(3) kappa_4 != -2/15 (got -1/16)
+PASS (rejected T3_swap_4pi_with_pi): O(3) variance gain == log(l)/(4 pi): |err| upper bound 2.387e+00 > 1.000e-70
+PASS (rejected T4_swap_alpha_with_o4): D0 * alpha_inf == -3D(D-1) log L/(4pi) at D=2: |err| upper bound 1.324e+00 > 1.000e-70
+PASS (rejected T5_zero_G2KG2_in_T2): T2 identity failed
+PASS (rejected T6_rational_angle_O): O_pm not in SO(2)
+PASS (rejected T7_bad_doubling_threshold): 64 * Delta0 must be < 1/2
+PASS (rejected T8_corrupt_erratum_table): E1 Sec4 mismatch on free:isometry
+All 8/8 tamper tests PASSED.

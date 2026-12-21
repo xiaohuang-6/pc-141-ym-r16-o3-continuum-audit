@@ -1,0 +1,68 @@
+{
+  "problem": "PC-000141",
+  "problem_number": 141,
+  "block": "YM-R16",
+  "title": "Two-dimensional O(3) sigma model: independent verification and comparison of the massive continuum limit, O(4)->O(3) transfer audit, errata E1-E3, and Lean 215.md scope check",
+  "claim_type": "partial_result",
+  "which_open_part": "Independent verification and comparison of roadmap block YM-R16 covering Theorems 1.1-1.2, Corollary 1.3, and Section 15.3 of massive-continuum-o3.pdf (122 pp., Oct 4, 2026), all 128 unique (168 total) imported \\Rref transfers from the companion O(4) manuscript [28] (o4-paper.pdf, 102 pp., Sep 23, 2026), certified 80-dps flint.arb and exact Fraction checks of angular/Fisher/blocking/calibration/doubling/4-point/OS/uniqueness identities, errata E1-E3, the o3-particle-pole.pdf downstream boundary, and the Lean 215.md scope mismatch.",
+  "main_results": [
+    "All 128 unique \\Rref labels (168 total invocations) in the O(3) LaTeX body resolve cleanly in compiled o4-paper.pdf with 0 errors and compatible O(4)->O(3) hypotheses (pinned at openai/math commit 25d68c071b4859f800ddbe07a3d51f37830104d2).",
+    "Audit of Theorems 1.1-1.2, Corollary 1.3, and Section 15.3 (lem:dense-periods) finds no fatal mathematical error: exact S^2 vs S^3 transfers (z_2(b)=(1-e^{-2b})/(2b) vs z_3(b)=2e^{-b}I_1(b)/b, J_2(0)=1/(4pi), kappa_g^{(2)}=1/(2b), kappa_4=-2/15 vs -1/16, C_beta(e)>=(beta/9)e^{-7beta}, SO(3) bracket factor 1/2, variance gain log(l)/(4pi), Fisher identities, inclined O_pm with 2 cos(theta)=6/5, D_0=3 giving alpha_infty=-log(L)/(2pi), OS75 s=4 D=2 growth, and H_can=ell_sh H_phys) all check out.",
+    "Certified Erratum E1 (reference-locators.tex vs compiled o4-paper.pdf): 13 misnumbered entries (5 shifted by -1 in Section 4, lem:alignment listed as Lemma 8.10 vs actual Lemma 10.1, 2 moved Section 8->10 with (8.41) and (8.42) absent from the PDF, 4 permuted equation labels in Section 10, and prop:upper listed as Proposition 10.1 vs actual Proposition 10.2), 1 stale key (eq:block-increment), and 1 omitted label (free:schur-energy, actual O(4) Eq. (4.6)); zero mathematical impact because 0 of these 14 discrepant entries is invoked via \\Rref.",
+    "Benign Errata E2-E3: factor-of-2 slip in opposite-rotation current extraction (preliminary.tex:156-166, f=arcsin(h/N) extracts 2h_e rather than h_e when multiplied by N; absorbed in C_r), plus 4 minor wording/compression slips (free.tex:570-577; preliminary.tex:591, 774, 868-882).",
+    "Critical Lean scope mismatch: lean/docs/215.md heading cites canonical O(3) continuum limit and exact O(4) mass asymptotics, but 215.md and ClassicalON.lean formalize only exp-decay-on.pdf (finite-volume free-boundary square-lattice exponential decay for n>=3, excluding periodic BCs, thermodynamic limit, spectral gap, continuum limit, OS axioms, nonzero 4-point cumulant, and O(4) mass bounds/asymptotics). Downstream o3-particle-pole.pdf matches all 10 \\cite{OpenAI-O3} sites naming 12 results/sections (Proposition 11.5 in uncited prose at 02-inputs.tex:88; consumes Theorem 1.2, beyond YM-R16).",
+    "Self-contained verify.py (exact Fraction + 80-dps / ~265-bit flint.arb): 7/7 suites PASS and 8/8 tamper tests PASS in ~6.3 s, including nonperturbative T_2^2 Bessel Laplace checks (O(3) A=1/8 err 3.11e-10, Z_2=3/128 err 7.12e-08; O(4) A=-3/64 err 8.51e-10, Z_2=-27/1024 err 1.95e-07), torus Green identities (6.9)-(6.12) on T_2^2/T_4^2/T_8^2, 1D Schur ratio 0.077903 and p^4 scaling 15.968590, doubling criterion (44 Delta^2 <= 64 Delta^2), and exact 1D L=8 separated 4-point cumulants (O(3) k_4(b=5)=-0.0588044929, O(4) k_4(b=5)=-0.0163012202)."
+  ],
+  "errata_summary": {
+    "E1_reference_locators": "13 misnumbered + 1 stale (eq:block-increment) + 1 omitted (free:schur-energy); 0 invoked via \\Rref; zero mathematical impact.",
+    "E2_current_extraction_factor_2": "preliminary.tex:156-166: N*(sin f - sin(-f))/h == 2 for f=arcsin(h/N); harmless constant absorbed in C_r.",
+    "E3_wording_compression": "4 minor slips at free.tex:570-577 and preliminary.tex:591, 774, 868-882; none breaks any bound.",
+    "lean_215_scope_gap": "lean/docs/215.md heading overstates scope; ClassicalON.lean covers only finite-volume free-boundary exponential decay (exp-decay-on.pdf, n>=3)."
+  },
+  "source_hashes": {
+    "openai_math_commit": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+    "massive-continuum-o3.pdf": "e75bfb353c2d3374503bbb899eb01dc21c94ed49fede6b3eb48f7ffce64527b2",
+    "o4-paper.pdf": "e87f407df77777cadabcce10347533a68e7744be365ecd40c9602acc1129baac",
+    "o3-particle-pole.pdf": "302c6b61d389fbb901805a139403c61d60aebff745f32641172a55d66788384c",
+    "exp-decay-on.pdf": "9c94c692eda095e40eac070fba05a3e5340b023e9afb4ce873cefa4d5a361c66",
+    "lean_215.md": "41ed31b3d5b0f9c0ce5df3604527f17b26eec23b225a7a2184f5a9c2d936ac30",
+    "ClassicalON.lean": "c2f5f88455b811eb6b56c1ae80ff91f4e398e18e7c7fbeee6daca8da4122d696"
+  },
+  "prior_issue_check": {
+    "github_repo": "OpenRSI-Foundation/physics-commons",
+    "overlap_for_YM_R16": "none",
+    "related_open_issues": [
+      "#4120 (sharp 2*pi correlation-length exponent of 2D classical O(3); (log xi_2)/beta -> 2*pi follows from massive-continuum-o3.pdf, sharp beta^{-1} prefactor does not)"
+    ]
+  },
+  "honest_limits": [
+    "Does not independently re-prove from scratch every multiscale analytic RG, cluster-expansion, Morrey/Whitney, filling, or k=8 chain-rule bound across the 122-page O(3) and 102-page O(4) manuscripts (including Supplements A-D).",
+    "Does not formalize the continuum limit, OS reconstruction, or spectral gap in Lean.",
+    "Does not prove the sharp two-loop beta^{-1} prefactor (kappa_infty is not evaluated in massive-continuum-o3.pdf).",
+    "Standalone verify.py does not re-parse the external PDFs at runtime; Suite 7 records the verified errata/hash manifest as a regression check."
+  ],
+  "verification": {
+    "command": "sh verify.sh",
+    "expected_exit_code": 0,
+    "output_file": "check_output.txt",
+    "status": "PASS",
+    "rounding": "Exact integer/Fraction arithmetic and 80-dps (~265-bit) python-flint Arb ball arithmetic with rigorous geometric tail enclosures."
+  },
+  "references": [
+    "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/The-canonical-massive-continuum-limit-of-the-two-dimensional-O3-model-October-4-2026",
+    "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Sharp-mass-bounds-for-the-two-dimensional-O4-model-September-23-2026",
+    "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/An-Isolated-Particle-Pole-for-the-Two-Dimensional-O3-Spin-Field-October-4-2026",
+    "https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exponential-decay-in-two-dimensional-classical-On-models-September-23-2026",
+    "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/215.md",
+    "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/ComparatorChallenges/ClassicalON.lean"
+  ],
+  "files": [
+    "README.md",
+    "proof.md",
+    "verify.py",
+    "verify.sh",
+    "check_output.txt",
+    "log.md",
+    "candidate.json"
+  ]
+}

@@ -1,0 +1,10 @@
+#!/bin/sh
+set -eu
+OPENBLAS_NUM_THREADS=1
+OMP_NUM_THREADS=1
+MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS OMP_NUM_THREADS MKL_NUM_THREADS
+PYTHON_BIN="${PYTHON_BIN:-python3}"
+cd "$(dirname "$0")"
+"$PYTHON_BIN" verify.py
+"$PYTHON_BIN" verify.py --tamper-test
